@@ -31,9 +31,15 @@ Forms (trial sign-up, Google sign-up, talk to us, set password) call the app at 
 
 ## Release (needs the owner's OK)
 
-1. `SITE_OUT=dist-release npm run build` and `python scripts/check.py dist-release`
-2. Copy `dist-release/` to `/var/www/renewal360/releases/<timestamp>/` on the VM and point `/var/www/renewal360/dist` at it (rollback: point it back).
-3. Install `deploy/renewal360.in.nginx.conf`, `sudo nginx -t`, reload.
-4. Resubmit `https://renewal360.in/sitemap.xml` in Search Console (`sc-domain:renewal360.in`) and run `node scripts/indexnow.mjs`.
+From the repo root on your laptop (needs `~/.ssh/gcp_key`, Node and Python):
 
-Never remove `public/googlea03baa7136a2a67e.html`: it keeps the Search Console property verified.
+```
+bash site/deploy/deploy.sh               # build, check, server security preflight, upload, nginx, switch, live check, IndexNow
+bash site/deploy/deploy.sh --rollback    # point the site back at the previous release
+```
+
+It keeps the last 5 releases in `/var/www/renewal360/releases/`; `dist` is a symlink switched in one atomic rename, and a failed live check switches straight back. If the server's nginx config was edited by hand, the script shows the difference and asks before replacing it: copy any server-only lines into `deploy/renewal360.in.nginx.conf` first. After a big content change, also resubmit `https://renewal360.in/sitemap.xml` in Search Console (`sc-domain:renewal360.in`).
+
+The VM itself (hardening, nginx default server, certificates, the app) is set up by `scripts/startup.sh` in the renewal_copilot repo.
+
+Never remove `public/googlea03baa7136a2a67e.html` (Search Console verification) or the IndexNow key lines in the nginx config.
