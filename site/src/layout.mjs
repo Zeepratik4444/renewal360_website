@@ -68,7 +68,7 @@ function footer(path = "/", noindex = false) {
       <a href="/glossary">Glossary</a>
       <a href="/contact">Contact</a>
       <a href="${site.companyUrl}">Ganvix</a>
-      <a href="mailto:${site.email}">${site.email}</a>
+      <a href="mailto:${site.footerEmail}">${site.footerEmail}</a>
     </div>
     <div>
       <h2>Legal</h2>

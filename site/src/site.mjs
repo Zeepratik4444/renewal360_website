@@ -5,6 +5,8 @@ export const site = {
   // The app: trial sign-up, Google sign-up, "talk to us", sign-in and set-password all go here.
   appUrl: "https://copilot.renewal360.in",
   email: "contact@ganvix.in",
+  // Shown in the footer only; contact pages, legal text and forms use email.
+  footerEmail: "info@ganvix.in",
   company: "Ganvix Technologies Pvt Ltd",
   // The company behind Renewal360.
   companyUrl: "https://ganvix.in",
