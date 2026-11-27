@@ -99,10 +99,14 @@ else
         [ "$ans" = y ] || { echo "Stopped. Copy any server-only lines into deploy/renewal360.in.nginx.conf and run again."; exit 1; }
     fi
     scp -q -i "$KEY" "$CONF_LF" "$HOST:/tmp/renewal360.in.conf"
-    remote "set -e; mkdir -p ~/nginx_backup; cp /etc/nginx/sites-available/renewal360.in ~/nginx_backup/renewal360.in.$TS
-        sudo cp /tmp/renewal360.in.conf /etc/nginx/sites-available/renewal360.in
+    # On a fresh VM (scripts/startup.sh) there is no old copy yet; the site is enabled here.
+    remote "set -e; S=/etc/nginx/sites-available/renewal360.in; mkdir -p ~/nginx_backup; had=0
+        [ -f \$S ] && { cp \$S ~/nginx_backup/renewal360.in.$TS; had=1; }
+        sudo cp /tmp/renewal360.in.conf \$S; rm -f /tmp/renewal360.in.conf
+        sudo ln -sfn \$S /etc/nginx/sites-enabled/renewal360.in
         if sudo nginx -t 2>/dev/null; then sudo systemctl reload nginx; echo 'installed and reloaded'
-        else sudo cp ~/nginx_backup/renewal360.in.$TS /etc/nginx/sites-available/renewal360.in; echo 'nginx test FAILED, old config kept'; exit 1; fi"
+        elif [ \$had = 1 ]; then sudo cp ~/nginx_backup/renewal360.in.$TS \$S; echo 'nginx test FAILED, old config kept'; exit 1
+        else sudo rm -f /etc/nginx/sites-enabled/renewal360.in; echo 'nginx test FAILED (is the renewal360.in certificate there? scripts/startup.sh gets it)'; exit 1; fi"
 fi
 
 step "5. Switch"
