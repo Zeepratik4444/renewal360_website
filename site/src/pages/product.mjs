@@ -183,7 +183,7 @@ export default {
       description: "A five-minute tour of Renewal360 recorded from the real app: the Action Center, an at-risk account, Ask Nuva, Renewal Prep, the manager view, the gaps view and automation rules.",
       thumbnailUrl: `${site.url}/video/tutorial.jpg`,
       contentUrl: `${site.url}/video/tutorial.mp4`,
-      uploadDate: "2026-11-18",
+      uploadDate: "2026-11-18T00:00:00+05:30",
       duration: `PT${Math.floor(DURATION / 60)}M${DURATION % 60}S`,
       publisher: { "@id": `${site.url}/#organization` },
       transcript: tour.chapters.map((c) => c.text).join(" "),

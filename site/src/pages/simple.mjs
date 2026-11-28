@@ -16,7 +16,7 @@ const about = {
     description: "A short film about what Renewal360 is for: letting AI handle the renewal work so customer success teams can spend their time with customers.",
     thumbnailUrl: `${site.url}/video/more-time-for-people.jpg`,
     contentUrl: `${site.url}/video/more-time-for-people.mp4`,
-    uploadDate: "2026-11-18",
+    uploadDate: "2026-11-18T00:00:00+05:30",
     duration: "PT1M36S",
     publisher: { "@id": `${site.url}/#organization` },
   }],

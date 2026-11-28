@@ -209,7 +209,7 @@ export default {
       description: "A short overview of Renewal360: it reads your accounts every day, spots the ones drifting, prepares the next step, and lets you choose how much it does on its own.",
       thumbnailUrl: `${site.url}/video/overview-30s.jpg`,
       contentUrl: `${site.url}/video/overview-30s.mp4`,
-      uploadDate: "2026-11-18",
+      uploadDate: "2026-11-18T00:00:00+05:30",
       duration: "PT30S",
       publisher: { "@id": `${site.url}/#organization` },
     },
