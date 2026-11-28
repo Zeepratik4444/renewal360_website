@@ -48,7 +48,7 @@ live_check() {   # live_check -> 0 when the site serves the expected release
 
 if [ "$ROLLBACK" -eq 1 ]; then
     step "Rollback"
-    remote "set -e; cd $WEB; cur=\$(readlink dist); prev=\$(ls -1 releases | sort | grep -v -x \"\${cur#releases/}\" | tail -1)
+    remote "set -e; cd $WEB; cur=\$(basename \"\$(readlink dist)\"); prev=\$(for r in \$(ls -1 releases | sort); do [[ \"\$r\" < \"\$cur\" ]] && [ -f releases/\$r/index.html ] && echo \$r; done | tail -1)
         [ -n \"\$prev\" ] || { echo 'no previous release'; exit 1; }
         ln -sfn releases/\$prev dist.new && mv -T dist.new dist && echo \"dist: \$cur -> releases/\$prev\""
     live_check
