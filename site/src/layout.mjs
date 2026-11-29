@@ -115,6 +115,8 @@ export const organization = () => ({
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
   parentOrganization: {
     "@type": "Organization",
+    // Same @id as the Organization ganvix.in publishes, so both sites name one entity.
+    "@id": `${site.companyUrl}/#organization`,
     name: site.company,
     url: site.companyUrl,
     address: { "@type": "PostalAddress", ...site.postalAddress },
