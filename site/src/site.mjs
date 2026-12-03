@@ -30,7 +30,12 @@ export const site = {
   ],
   // Official profiles (LinkedIn, X, G2, Capterra, Crunchbase, Product Hunt, Wikidata...).
   // Only real, live profiles. Feeds Organization.sameAs.
-  sameAs: [],
+  sameAs: ["https://www.linkedin.com/company/renewal360", "https://x.com/Renewal360in"],
+  // Shown in the footer.
+  social: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/renewal360" },
+    { label: "X (Twitter)", url: "https://x.com/Renewal360in" },
+  ],
   // IndexNow key: build writes /<key>.txt; scripts/indexnow.mjs pings Bing and others after a release.
   indexNowKey: "35e2c7660373a61eeee79eab5fff4105",
 };

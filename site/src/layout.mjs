@@ -69,6 +69,7 @@ function footer(path = "/", noindex = false) {
       <a href="/contact">Contact</a>
       <a href="${site.companyUrl}">Ganvix</a>
       <a href="mailto:${site.footerEmail}">${site.footerEmail}</a>
+      ${site.social.map((s) => `<a href="${s.url}" target="_blank" rel="me noopener">${esc(s.label)}</a>`).join("\n      ")}
     </div>
     <div>
       <h2>Legal</h2>
