@@ -60,7 +60,7 @@
   "description": "The five reasons SaaS customers do not renew: late outreach, one-size sequences, hidden risk signals, template emails and automation that ignores replies, and how to fix each."
  },
  "zendesk-hubspot-salesforce-cs-platform-comparison": {
-  "title": "Zendesk, HubSpot and Salesforce Data for CS Teams",
-  "description": "How Zendesk, HubSpot and Salesforce fit together for a customer success team, what each sees about renewal risk, and how to connect support and CRM data."
+  "title": "Support Tickets and Renewal Risk: What CS Teams Miss",
+  "description": "How support tickets warn you about renewal risk weeks early: which signals matter, when to check them before a renewal, and how to read support and CRM data together."
  }
 }
