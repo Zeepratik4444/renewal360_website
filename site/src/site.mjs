@@ -30,7 +30,11 @@ export const site = {
   ],
   // Official profiles (LinkedIn, X, G2, Capterra, Crunchbase, Product Hunt, Wikidata...).
   // Only real, live profiles. Feeds Organization.sameAs.
-  sameAs: ["https://www.linkedin.com/company/renewal360", "https://x.com/Renewal360in"],
+  sameAs: [
+    "https://www.linkedin.com/company/renewal360",
+    "https://x.com/Renewal360in",
+    "https://www.producthunt.com/products/renewal360",
+  ],
   // Shown in the footer.
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/company/renewal360" },
