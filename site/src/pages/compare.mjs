@@ -64,8 +64,8 @@ ${ctaBand("See it on your own renewals.", "Import a spreadsheet and compare for 
 
 const alts = [
   { n: "Renewal360", best: "Growing SaaS teams that want renewals checked for gaps and the follow-up drafted for them", d: "Focused on renewals rather than the whole customer lifecycle. It reads your CRM, inbox, meetings, support tickets and usage, shows what each renewal is missing, and drafts the next step for approval. Published pricing starts with a free plan.", url: "/" },
-  { n: "ChurnZero", best: "Mid-market subscription businesses that want usage-driven plays and in-app messages", d: "A customer success platform built around product usage, health scores and automated plays, with ways to reach users inside your product." },
-  { n: "Totango", best: "Teams that want a modular CS platform with ready-made templates", d: "A customer success platform with goal-based, modular building blocks for onboarding, adoption and renewal programmes. Totango combined with Catalyst in 2024." },
+  { n: "ChurnZero", best: "Mid-market subscription businesses that want usage-driven plays and in-app messages", d: "A customer success platform built around product usage, health scores and automated plays, with ways to reach users inside your product.", more: ["/blog/churnzero-alternative-growing-saas-teams", "ChurnZero vs Renewal360, compared"] },
+  { n: "Totango", best: "Teams that want a modular CS platform with ready-made templates", d: "A customer success platform with goal-based, modular building blocks for onboarding, adoption and renewal programmes. Totango combined with Catalyst in 2024.", more: ["/blog/totango-alternative-faster-renewal-automation", "Totango vs Renewal360, compared"] },
   { n: "Vitally", best: "B2B SaaS teams that want a collaborative CS workspace", d: "A customer success platform that pairs health scores and automation with shared docs, projects and notes for the team." },
   { n: "Planhat", best: "Teams that want a flexible customer data platform", d: "A customer platform with a configurable data model for revenue, usage and relationship data, used by many European SaaS companies." },
   { n: "Custify", best: "Smaller SaaS teams that want a lighter CS tool", d: "Customer success software aimed at SMB and mid-market SaaS, with lifecycle automation and quicker setup than enterprise suites." },
@@ -117,6 +117,7 @@ const gainsight = {
       <p class="verdict"><b>Best for:</b> ${esc(a.best)}</p>
       <p class="body-lg" style="margin-top:10px">${esc(a.d)}</p>
       ${a.url ? `<p class="more" style="margin-top:12px"><a href="/product">See how Renewal360 works &rarr;</a></p>` : ""}
+      ${a.more ? `<p class="more" style="margin-top:12px"><a href="${a.more[0]}">${esc(a.more[1])} &rarr;</a></p>` : ""}
     </article>`).join("")}
   </div>
 </section>
