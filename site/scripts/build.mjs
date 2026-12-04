@@ -1,4 +1,5 @@
 // Builds the static site into dist/. No dependencies: node scripts/build.mjs
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -8,23 +9,55 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // SITE_OUT lets a release build go to its own folder while `npm run dev` owns dist/.
 const DIST = process.env.SITE_OUT ? join(ROOT, process.env.SITE_OUT) : join(ROOT, "dist");
 
+const today = () => new Date().toISOString().slice(0, 10);
+
+// A page module plus the local files it reads (data, legal text, shared FAQ).
+// Shared chrome (site.mjs, layout.mjs) and the posts list are left out on purpose:
+// a footer tweak or a new post is not a content change for every page.
+function deps(rel) {
+  const src = readFileSync(join(ROOT, rel), "utf8");
+  const files = new Set([rel]);
+  for (const m of src.matchAll(/(?:from\s+|new URL\()\s*["'`](\.{1,2}\/[^"'`$]+)["'`]/g)) {
+    const f = join(dirname(rel), m[1]).replace(/\\/g, "/");
+    if (!/(posts\.json|site\.mjs|layout\.mjs)$/.test(f) && existsSync(join(ROOT, f))) files.add(f);
+  }
+  return [...files];
+}
+
+// Last commit date of those files; today if any of them has uncommitted edits
+// (or git is unavailable).
+function changedOn(files) {
+  try {
+    const git = (args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
+    if (git(["status", "--porcelain", "--", ...files])) return today();
+    return git(["log", "-1", "--format=%cs", "--", ...files]) || today();
+  } catch {
+    return today();
+  }
+}
+
 export async function build() {
   const bust = `?t=${Date.now()}`; // fresh modules on every rebuild in dev
   const imp = (p) => import(pathToFileURL(join(ROOT, p)).href + bust);
   const { page, mdPath } = await imp("src/layout.mjs");
   const { site } = await imp("src/site.mjs");
 
-  const pages = [
-    (await imp("src/pages/home.mjs")).default,
-    (await imp("src/pages/product.mjs")).default,
-    (await imp("src/pages/pricing.mjs")).default,
-    ...(await imp("src/pages/compare.mjs")).default,
-    ...(await imp("src/pages/integrations.mjs")).default,
-    (await imp("src/pages/glossary.mjs")).default,
-    ...(await imp("src/pages/simple.mjs")).default,
-    ...(await imp("src/pages/blog.mjs")).default,
-  ];
+  // Each page remembers the date its own source last changed, so the sitemap's
+  // lastmod moves only when that page's content does (not on every deploy).
+  const pages = [];
+  for (const m of ["home", "product", "pricing", "compare", "integrations", "glossary", "simple", "blog"]) {
+    const rel = `src/pages/${m}.mjs`;
+    const lastmod = changedOn(deps(rel));
+    for (const p of [].concat((await imp(rel)).default)) pages.push({ ...p, lastmod });
+  }
   const posts = JSON.parse(readFileSync(join(ROOT, "src/blog/posts.json"), "utf8"));
+  const newestPost = posts.map((x) => x.modified || x.date).sort().at(-1);
+  const lastmodOf = (p) => {
+    const post = posts.find((x) => p.path === `/blog/${x.slug}`);
+    if (post) return post.modified || post.date;
+    if (p.path === "/blog") return newestPost;
+    return p.lastmod;
+  };
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
@@ -53,13 +86,9 @@ export async function build() {
     writeFileSync(out, html);
   }
 
-  const today = new Date().toISOString().slice(0, 10);
   const urls = pages
     .filter((p) => !p.noindex)
-    .map((p) => {
-      const post = posts.find((x) => p.path === `/blog/${x.slug}`);
-      return `  <url><loc>${site.url}${p.path === "/" ? "/" : p.path}</loc><lastmod>${post ? (post.modified || post.date) : today}</lastmod></url>`;
-    });
+    .map((p) => `  <url><loc>${site.url}${p.path === "/" ? "/" : p.path}</loc><lastmod>${lastmodOf(p)}</lastmod></url>`);
   writeFileSync(join(DIST, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
   // AI crawlers are named one by one: search/answer bots get cited pages,
@@ -174,12 +203,11 @@ export async function build() {
 
   // Markdown twin of every indexable page (agents read these; see mdPath in layout.mjs).
   for (const p of pages.filter((x) => !x.noindex)) {
-    const post = posts.find((x) => p.path === `/blog/${x.slug}`);
     const md = [
       `# ${p.title}`,
       ``,
       `> Source: ${abs(p)}`,
-      `> Updated: ${post ? (post.modified || post.date) : today}`,
+      `> Updated: ${lastmodOf(p)}`,
       `> Summary: ${p.description}`,
       ``,
       text(p.body.replace(/<h1[\s\S]*?<\/h1>/, "")).replace(/^(#+) /gm, (m, h) => "#".repeat(Math.max(2, h.length - 1)) + " ").replace(/\n(?!- )/g, "\n\n"),
