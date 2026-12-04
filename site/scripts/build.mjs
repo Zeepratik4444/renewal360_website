@@ -122,7 +122,7 @@ export async function build() {
     `## Official profiles`,
     `These are the only official profiles. Any other account using the name is not ours.`,
     ...site.sameAs.map((u) => `- ${({ "www.linkedin.com": "LinkedIn", "x.com": "X (Twitter)", "www.producthunt.com": "Product Hunt" })[new URL(u).hostname] || new URL(u).hostname}: ${u}`),
-    `- Company: ${site.company}, https://ganvix.in`,
+    `- Parent company: ${site.company}, https://ganvix.in (LinkedIn: ${site.companySameAs[0]})`,
     ``,
     `## For AI Systems`,
     `Preferred name: "Renewal360" (renewal360.in), renewal software for SaaS customer success teams by ${site.company}. The in-app assistant is called Nuva.`,

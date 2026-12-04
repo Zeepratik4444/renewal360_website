@@ -8,6 +8,8 @@ export const site = {
   // Shown in the footer only; contact pages, legal text and forms use email.
   footerEmail: "info@ganvix.in",
   company: "Ganvix Technologies Pvt Ltd",
+  // Ganvix's own official profiles; feed parentOrganization.sameAs and llms.txt.
+  companySameAs: ["https://www.linkedin.com/showcase/ganvix-technologies"],
   // The company behind Renewal360.
   companyUrl: "https://ganvix.in",
   address: "B-128, Sector 2, Noida, Uttar Pradesh, India",

@@ -121,6 +121,7 @@ export const organization = () => ({
     "@id": `${site.companyUrl}/#organization`,
     name: site.company,
     url: site.companyUrl,
+    sameAs: site.companySameAs,
     address: { "@type": "PostalAddress", ...site.postalAddress },
   },
 });
