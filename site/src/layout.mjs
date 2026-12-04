@@ -43,7 +43,7 @@ function footer(path = "/", noindex = false) {
       ${logo}
       <p>${esc(site.tagline)}</p>
       <p>A product of <a href="${site.companyUrl}">Ganvix</a>.</p>
-      <a class="ph-badge" href="https://www.producthunt.com/products/renewal360?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-renewal360-2" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1342170&amp;theme=light&amp;t=1796331519678" alt="Renewal360 - Your AI copilot for SaaS renewals | Product Hunt" width="250" height="54" loading="lazy" decoding="async"></a>
+      <a class="ph-badge" href="https://www.producthunt.com/products/renewal360?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-renewal360-2" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1342170&amp;theme=light&amp;t=1796331519678" alt="Renewal360 on Product Hunt" width="250" height="54" loading="lazy" decoding="async"></a>
     </div>
     <div>
       <h2>Product</h2>
