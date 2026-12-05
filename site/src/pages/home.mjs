@@ -187,6 +187,7 @@ export default {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
+      "@id": `${site.url}/#software`,
       name: "Renewal360",
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Customer success and renewal management",

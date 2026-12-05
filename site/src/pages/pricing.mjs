@@ -122,11 +122,16 @@ export default {
   schema: [
     {
       "@context": "https://schema.org",
-      "@type": "Product",
+      // SoftwareApplication, not Product: Product triggers Google's product-snippet checks, which want
+      // reviews or ratings we don't have and won't invent. Same @id as the home page entity.
+      "@type": "SoftwareApplication",
+      "@id": `${site.url}/#software`,
       name: "Renewal360",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
       description: site.description,
-      brand: { "@type": "Brand", name: "Renewal360" },
-      url: `${site.url}/pricing`,
+      publisher: { "@id": `${site.url}/#organization` },
+      url: site.url,
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: "USD",
