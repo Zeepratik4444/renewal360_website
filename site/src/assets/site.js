@@ -179,17 +179,14 @@
     render();
   }
 
-  // Video chapters: links like #t=90 jump the player.
+  // Video chapters: links like #t=90 jump the YouTube player (reloaded at that time, playing).
   var player = document.getElementById("tour-video");
   if (player) {
+    var base = player.src.split("?")[0];
     document.querySelectorAll("[data-seek]").forEach(function (a) {
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
-        var t = Number(a.getAttribute("data-seek"));
-        // preload="none": the time only sticks once the video's metadata has loaded.
-        if (player.readyState >= 1) player.currentTime = t;
-        else player.addEventListener("loadedmetadata", function () { player.currentTime = t; }, { once: true });
-        player.play().catch(function () { /* autoplay blocked: the time is set when it loads */ });
+        player.src = base + "?rel=0&autoplay=1&start=" + Math.floor(Number(a.getAttribute("data-seek")));
         player.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });

@@ -38,7 +38,7 @@
 .shot img { width: 100%; height: auto; }
 .shot figcaption, .video figcaption { padding: 12px 18px; font-size: 0.86rem; color: var(--ink-3); border-top: 1px solid var(--line); background: var(--surface); }
 .video { margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: #0b0d14; }
-.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0d14; }
+.video video, .video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #0b0d14; }
 .chapters { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 24px; }
 .chapters a { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; color: var(--ink-2); font-size: 0.94rem; text-decoration: none; }
 .chapters a:hover, .chapters a:focus-visible { color: var(--accent-ink); }

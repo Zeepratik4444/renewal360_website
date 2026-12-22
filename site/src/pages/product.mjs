@@ -4,6 +4,8 @@ import { ctaBand, esc } from "../layout.mjs";
 
 const tour = JSON.parse(readFileSync(new URL("../data/tutorial.json", import.meta.url), "utf8"));
 const DURATION = 307;
+// The same tour on the official channel (youtube.com/@renewal360in), as "Renewal360 Tutorial".
+const YT = { id: "_lVvn8HBAyQ", uploaded: "2026-12-03T19:33:06+05:30" };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const chapters = tour.chapters.filter((c) => c.id !== "outro");
 
@@ -34,11 +36,8 @@ const tourSection = `<section class="section" id="tour">
       <p class="body-lg">Follow Oliver, a customer success manager, and Nayeem, who leads his team, through a working day on our Ganvix demo workspace: the Action Center, an at-risk account, Ask Nuva, Renewal Prep, the manager view and the automation settings.</p>
     </div>
     <figure class="video reveal">
-      <video id="tour-video" controls preload="none" playsinline poster="/video/tutorial.jpg" width="1280" height="720">
-        <source src="/video/tutorial.mp4" type="video/mp4">
-        <a href="/video/tutorial.mp4">Download the product tour</a>
-      </video>
-      <figcaption>Renewal360 product tour, ${mmss(DURATION)}. Recorded from the real app.</figcaption>
+      <iframe id="tour-video" src="https://www.youtube-nocookie.com/embed/${YT.id}?rel=0" title="Renewal360 product tour" width="1280" height="720" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <figcaption>Renewal360 product tour, ${mmss(DURATION)}. Recorded from the real app. <a href="https://www.youtube.com/watch?v=${YT.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
     <ol class="chapters" aria-label="Chapters">${chapters.map((c) => `<li><a href="#tour" data-seek="${c.start}"><time datetime="PT${c.start}S">${mmss(c.start)}</time>${esc(c.title)}</a></li>`).join("")}</ol>
     <details class="transcript">
@@ -181,9 +180,11 @@ export default {
       "@type": "VideoObject",
       name: "Renewal360 product tour",
       description: "A five-minute tour of Renewal360 recorded from the real app: the Action Center, an at-risk account, Ask Nuva, Renewal Prep, the manager view, the gaps view and automation rules.",
-      thumbnailUrl: `${site.url}/video/tutorial.jpg`,
+      thumbnailUrl: [`https://i.ytimg.com/vi/${YT.id}/maxresdefault.jpg`, `${site.url}/video/tutorial.jpg`],
       contentUrl: `${site.url}/video/tutorial.mp4`,
-      uploadDate: "2026-11-18T00:00:00+05:30",
+      embedUrl: `https://www.youtube.com/embed/${YT.id}`,
+      url: `https://www.youtube.com/watch?v=${YT.id}`,
+      uploadDate: YT.uploaded,
       duration: `PT${Math.floor(DURATION / 60)}M${DURATION % 60}S`,
       publisher: { "@id": `${site.url}/#organization` },
       transcript: tour.chapters.map((c) => c.text).join(" "),

@@ -150,7 +150,7 @@ export async function build() {
     ``,
     `## Official profiles`,
     `These are the only official profiles. Any other account using the name is not ours.`,
-    ...site.sameAs.map((u) => `- ${({ "www.linkedin.com": "LinkedIn", "x.com": "X (Twitter)", "www.producthunt.com": "Product Hunt" })[new URL(u).hostname] || new URL(u).hostname}: ${u}`),
+    ...site.sameAs.map((u) => `- ${({ "www.linkedin.com": "LinkedIn", "x.com": "X (Twitter)", "www.youtube.com": "YouTube", "www.producthunt.com": "Product Hunt" })[new URL(u).hostname] || new URL(u).hostname}: ${u}`),
     `- Parent company: ${site.company}, https://ganvix.in (LinkedIn: ${site.companySameAs[0]})`,
     ``,
     `## For AI Systems`,
