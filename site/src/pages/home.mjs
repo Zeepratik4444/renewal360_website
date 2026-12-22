@@ -181,8 +181,8 @@ const fromBlog = `<section class="section section-tint">
 export default {
   path: "/",
   title: "Renewal360: AI renewal software for SaaS customer success teams",
-  seoTitle: "Renewal360: AI Renewal Software for SaaS CS Teams",
-  description: "Renewal360 finds which SaaS renewals are at risk and what each one is missing, then drafts the next step for your team to approve. Free for 25 accounts. Start today.",
+  seoTitle: "Renewal360 (Renew 360): AI Renewal Software for SaaS",
+  description: "Renewal360 is AI renewal software for SaaS CS teams: it flags at-risk renewals, shows what each one is missing and drafts the next step. Free for 25 accounts.",
   schema: [
     {
       "@context": "https://schema.org",
