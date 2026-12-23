@@ -112,13 +112,13 @@ const body = `<section class="page-hero">
     <p class="more"><a href="/compare">How does this compare with Gainsight, Totango and ChurnZero? &rarr;</a></p>
   </div>
 </section>
-${ctaBand("Start with 14 days of the full Scale plan.", "Every new sign-up gets every Scale feature for 7 days. No credit card. Then keep the plan that fits, or stay on Free for 25 accounts.")}`;
+${ctaBand("Start with 14 days of the full Scale plan.", "Every new sign-up gets every Scale feature for 14 days. No credit card. Then keep the plan that fits, or stay on Free for 25 accounts.")}`;
 
 export default {
   path: "/pricing",
   title: "Pricing",
   seoTitle: "Renewal360 Pricing: Free Plan, SMB, Growth and Scale",
-  description: "Renewal360 pricing: free for 25 accounts, SMB $199, Growth $599 and Scale $999 a month, 20% off yearly. Every new sign-up gets 7 days of Scale, no credit card needed.",
+  description: "Renewal360 pricing: free for 25 accounts, SMB $199, Growth $599 and Scale $999 a month, 20% off yearly. Every new sign-up gets 14 days of Scale, no credit card needed.",
   schema: [
     {
       "@context": "https://schema.org",
