@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
-  var API = document.documentElement.getAttribute("data-api") || "https://copilot.renewal360.in";
+  var API = document.documentElement.getAttribute("data-api") || "https://app.renewal360.in";
 
   // Header border once the page scrolls
   var header = document.querySelector(".site-header");

@@ -3,7 +3,7 @@ export const site = {
   name: "Renewal360",
   url: "https://renewal360.in",
   // The app: trial sign-up, Google sign-up, "talk to us", sign-in and set-password all go here.
-  appUrl: "https://copilot.renewal360.in",
+  appUrl: "https://app.renewal360.in",
   email: "contact@ganvix.in",
   // Shown in the footer only; contact pages, legal text and forms use email.
   footerEmail: "info@ganvix.in",

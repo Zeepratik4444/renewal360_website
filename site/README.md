@@ -27,7 +27,7 @@ The build fails on a long dash and warns when a search title or description is o
 | Images and videos | `public/img`, `public/video` |
 | nginx | `deploy/renewal360.in.nginx.conf` |
 
-Forms (trial sign-up, Google sign-up, talk to us, set password) call the app at `site.appUrl` (copilot.renewal360.in), so they only work while the app is up.
+Forms (trial sign-up, Google sign-up, talk to us, set password) call the app at `site.appUrl` (app.renewal360.in), so they only work while the app is up.
 
 ## Release (needs the owner's OK)
 

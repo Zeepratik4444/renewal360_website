@@ -13,7 +13,7 @@ export function PaymentSuccessPage() {
     const search = useSearch({ strict: false }) as { plan?: string };
     const planName = search?.plan || "your selected";
 
-    const COPILOT_URL = "https://copilot.renewal360.in";
+    const COPILOT_URL = "https://app.renewal360.in";
 
     return (
         <div className="min-h-screen bg-white">
