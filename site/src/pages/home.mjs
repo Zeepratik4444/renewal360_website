@@ -23,7 +23,7 @@ const hero = `<section class="hero">
         <a class="btn" href="${trialHref}">Start free trial</a>
         <a class="btn btn-ghost" href="#overview">Watch the 30-second overview</a>
       </div>
-      <p class="hero-note">Free for 25 accounts. Every new sign-up gets 7 days of the full Scale plan. No credit card.</p>
+      <p class="hero-note">Free for 25 accounts. Every new sign-up gets 14 days of the full Scale plan. No credit card.</p>
     </div>
     <div class="stage" role="img" aria-label="Example: a renewal checklist with one gap, and an email drafted to close it, waiting for approval">
       <div class="r-card">
