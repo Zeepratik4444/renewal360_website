@@ -125,11 +125,13 @@ table.cmp.left td, table.cmp.left th { text-align: left; }
 
 .prose .mt-2 { margin-top: 0.5rem; }
 
-/* Trial form: Google first, email second, then a "check your inbox" panel */
+/* Trial form: Google or Outlook first, email second, then a "check your inbox" panel */
 .form .fields, .form .sent { display: grid; gap: 18px; }
 .form .fields[hidden], .form .sent[hidden] { display: none; }
-.btn-google-main .g-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; margin-left: -6px; }
-.btn-google-main[aria-disabled="true"] { opacity: 0.55; }
+.sso-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.btn-sso { padding: 0 14px; white-space: nowrap; }
+.btn-sso .g-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; margin-left: -6px; }
+.btn-sso[aria-disabled="true"] { opacity: 0.55; }
 .check.needed span { color: #b91c1c; }
 .sent { padding: 4px 0; }
 .sent p { color: var(--ink-2); font-size: 0.95rem; }

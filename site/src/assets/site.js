@@ -64,22 +64,22 @@
       });
   };
 
-  // Start a trial: work email + company, or Google. Terms must be ticked first.
+  // Start a trial: work email + company, or Google or Outlook. Terms must be ticked first.
   var trial = document.getElementById("trial-form");
   if (trial) {
     var say = noteOf(trial);
     var terms = trial.querySelector("#t-terms");
     var submit = trial.querySelector("button[type=submit]");
-    var google = document.getElementById("google-signup");
+    var sso = trial.querySelectorAll("[data-sso]");
     var syncTerms = function () {
       submit.disabled = false;
-      if (google) {
-        google.setAttribute("aria-disabled", String(!terms.checked));
-        var p = new URLSearchParams({ terms: "1" });
-        var ad = adClick();
-        if (ad) p.set("li_fat_id", ad.li_fat_id);
-        google.href = terms.checked ? API + "/api/auth/sso/google/signup?" + p.toString() : "#";
-      }
+      var p = new URLSearchParams({ terms: "1" });
+      var ad = adClick();
+      if (ad) p.set("li_fat_id", ad.li_fat_id);
+      sso.forEach(function (a) {
+        a.setAttribute("aria-disabled", String(!terms.checked));
+        a.href = terms.checked ? API + "/api/auth/sso/" + a.dataset.sso + "/signup?" + p.toString() : "#";
+      });
     };
     var termsBox = terms.closest(".check");
     var needTerms = function () {
@@ -93,8 +93,10 @@
       syncTerms();
     });
     syncTerms();
-    if (google) google.addEventListener("click", function (ev) {
-      if (!terms.checked) { ev.preventDefault(); needTerms(); }
+    sso.forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        if (!terms.checked) { ev.preventDefault(); needTerms(); }
+      });
     });
 
     // After an email signup the form gives way to a "check your inbox" panel,

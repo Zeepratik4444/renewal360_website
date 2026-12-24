@@ -67,12 +67,14 @@ ${ctaBand()}`,
 
 const google = `<svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>`;
 
+const microsoft = `<svg aria-hidden="true" viewBox="0 0 21 21" width="16" height="16"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>`;
+
 const contact = {
   path: "/contact",
   title: "Start your free trial",
   seoTitle: "Start a Free Renewal360 Trial or Talk to Us | Renewal360",
   pageType: "ContactPage",
-  description: "Start a free Renewal360 trial with your work email or Google account: 25 accounts free, 14 days of the full Scale plan, no credit card. Or talk to a person first.",
+  description: "Start a free Renewal360 trial with your Google, Outlook or work email account: 25 accounts free, 14 days of the full Scale plan, no credit card. Or talk to a person first.",
   body: `<section class="section contact">
   <div class="wrap split contact-grid">
     <div>
@@ -82,9 +84,12 @@ const contact = {
       <form class="form card" id="trial-form" novalidate style="margin-top:32px">
         <h2>Create your workspace</h2>
         <div class="fields">
-          <p class="lead">Quickest with Google: you are in straight away, with no password to set and no email to wait for.</p>
+          <p class="lead">Quickest with Google or Outlook: you are in straight away, with no password to set and no email to wait for.</p>
           <label class="check"><input type="checkbox" id="t-terms" name="terms"> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/terms#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-          <a class="btn btn-block btn-google-main" id="google-signup" href="#" aria-disabled="true"><span class="g-badge">${google}</span> Start with Google</a>
+          <div class="sso-row">
+            <a class="btn btn-sso" data-sso="google" href="#" aria-disabled="true"><span class="g-badge">${google}</span> Start with Google</a>
+            <a class="btn btn-sso" data-sso="microsoft" href="#" aria-disabled="true"><span class="g-badge">${microsoft}</span> Start with Outlook</a>
+          </div>
           <div class="or">or use your work email</div>
           <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
           <div class="field"><label for="t-company">Company</label><input id="t-company" name="company" autocomplete="organization" required></div>
@@ -107,7 +112,7 @@ const contact = {
       <div class="card">
         <h2>What happens next</h2>
         <ol class="next-steps">
-          <li><div><b>Sign in</b><p>With Google you are in at once. With email, open the link we send (check Spam if it is not there) and choose a password.</p></div></li>
+          <li><div><b>Sign in</b><p>With Google or Outlook you are in at once. With email, open the link we send (check Spam if it is not there) and choose a password.</p></div></li>
           <li><div><b>Bring in your renewals</b><p>Connect your CRM and inbox, or import a spreadsheet.</p></div></li>
           <li><div><b>Start your day in the Action Center</b><p>See which renewals need attention and what each is missing, with drafts ready to approve.</p></div></li>
         </ol>
@@ -176,7 +181,7 @@ const security = {
     <h2 style="margin-bottom:28px">Access and data</h2>
     <dl class="def-grid">
       <div><dt>Roles and permissions</dt><dd>Admins, managers and CSMs see and do different things. Managers see their own teams.</dd></div>
-      <div><dt>Sign-in</dt><dd>Sign in with email and password or with Google, with two-step verification available.</dd></div>
+      <div><dt>Sign-in</dt><dd>Sign in with email and password, Google or Microsoft, with two-step verification available.</dd></div>
       <div><dt>Encryption</dt><dd>Data is encrypted at rest (AES-256) and in transit (TLS 1.2 or later), on Google Cloud Platform.</dd></div>
       <div><dt>Audit logging</dt><dd>Administrative and data access events are logged.</dd></div>
       <div><dt>No model training</dt><dd>We have not built, and do not run, any process that uses your customer data to train or fine-tune our own AI models.</dd></div>
