@@ -72,7 +72,7 @@
     var submit = trial.querySelector("button[type=submit]");
     var google = document.getElementById("google-signup");
     var syncTerms = function () {
-      submit.disabled = !terms.checked;
+      submit.disabled = false;
       if (google) {
         google.setAttribute("aria-disabled", String(!terms.checked));
         var p = new URLSearchParams({ terms: "1" });
@@ -81,19 +81,72 @@
         google.href = terms.checked ? API + "/api/auth/sso/google/signup?" + p.toString() : "#";
       }
     };
-    terms.addEventListener("change", syncTerms);
+    var termsBox = terms.closest(".check");
+    var needTerms = function () {
+      termsBox.classList.add("needed");
+      terms.focus();
+      say("Please tick the box to agree to the terms first.", "err");
+    };
+    terms.addEventListener("change", function () {
+      termsBox.classList.remove("needed");
+      if (terms.checked) say("");
+      syncTerms();
+    });
     syncTerms();
+    if (google) google.addEventListener("click", function (ev) {
+      if (!terms.checked) { ev.preventDefault(); needTerms(); }
+    });
+
+    // After an email signup the form gives way to a "check your inbox" panel,
+    // because the email can land in Spam and people need to know to look.
+    var fields = trial.querySelector(".fields"), sent = trial.querySelector(".sent");
+    var sentTo = "";
+    var showSent = function (address) {
+      sentTo = address;
+      sent.querySelector(".sent-to").textContent = address;
+      fields.hidden = true;
+      sent.hidden = false;
+    };
+    trial.querySelector("#t-restart").addEventListener("click", function () {
+      sent.hidden = true;
+      fields.hidden = false;
+      say("");
+      trial.email.focus();
+    });
+    var resend = trial.querySelector("#t-resend");
+    resend.addEventListener("click", function () {
+      resend.disabled = true;
+      say("Sending...");
+      post("/api/trial/resend-activation?email=" + encodeURIComponent(sentTo), {})
+        .then(function () { say("Sent again. Check Spam and Promotions too.", "ok"); })
+        .catch(function (e) {
+          var m = e.message || "";
+          if (/already set/i.test(m)) return say("Your password is already set, so you can sign in now.", "ok");
+          if (/few minutes ago/i.test(m)) return say("We sent one a few minutes ago. Please wait 10 minutes before asking again.", "err");
+          say("That did not go through. Please try again, or write to contact@ganvix.in.", "err");
+        })
+        .finally(function () { setTimeout(function () { resend.disabled = false; }, 30000); });
+    });
+
     trial.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (trial.website.value) return;
+      if (!terms.checked) return needTerms();
       var email = trial.email, company = trial.company;
       var bad1 = !emailOk(email.value), bad2 = !company.value.trim();
       markBad(email, bad1); markBad(company, bad2);
       if (bad1 || bad2) { (bad1 ? email : company).focus(); return say("Please add your work email and company.", "err"); }
       submit.disabled = true;
       say("Setting up your trial...");
-      post("/api/request-demo", { company_name: company.value.trim(), email_address: email.value.trim(), accepted_terms: terms.checked, ad_click: adClick() })
-        .then(function (d) { trial.reset(); say(d.message || "Check your inbox for the link to set your password.", "ok"); })
+      var address = email.value.trim();
+      post("/api/request-demo", { company_name: company.value.trim(), email_address: address, accepted_terms: terms.checked, ad_click: adClick() })
+        .then(function (d) {
+          trial.reset();
+          syncTerms();
+          if (/already have an account/i.test(d.message || "")) return say(d.message, "ok");
+          say("");
+          showSent(address);
+        })
         .catch(function (e) { say(e.message + " You can also write to contact@ganvix.in.", "err"); })
         .finally(function () { syncTerms(); });
     });

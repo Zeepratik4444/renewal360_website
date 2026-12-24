@@ -81,14 +81,25 @@ const contact = {
       <p class="lede">Free for 25 accounts, with 14 days of the full Scale plan for every new sign-up. No credit card.</p>
       <form class="form card" id="trial-form" novalidate style="margin-top:32px">
         <h2>Create your workspace</h2>
-        <p class="lead">We will email you a link to set your password.</p>
-        <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-        <div class="field"><label for="t-company">Company</label><input id="t-company" name="company" autocomplete="organization" required></div>
-        <label class="check"><input type="checkbox" id="t-terms" name="terms"> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/terms#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-block" type="submit">Start free trial</button>
-        <div class="or">or</div>
-        <a class="btn btn-block btn-google" id="google-signup" href="#" aria-disabled="true">${google} Start with Google</a>
+        <div class="fields">
+          <p class="lead">Quickest with Google: you are in straight away, with no password to set and no email to wait for.</p>
+          <label class="check"><input type="checkbox" id="t-terms" name="terms"> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/terms#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <a class="btn btn-block btn-google-main" id="google-signup" href="#" aria-disabled="true"><span class="g-badge">${google}</span> Start with Google</a>
+          <div class="or">or use your work email</div>
+          <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="field"><label for="t-company">Company</label><input id="t-company" name="company" autocomplete="organization" required></div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-ghost btn-block" type="submit">Email me a link to set my password</button>
+        </div>
+        <div class="sent" hidden>
+          <p class="sent-title">Check your inbox</p>
+          <p>We sent a link to set your password to <b class="sent-to"></b>. It can take a minute to arrive.</p>
+          <p>Not there? Look in <b>Spam</b> or <b>Promotions</b>. If it landed in Spam, mark it <b>Not spam</b> so the next emails from us reach your inbox.</p>
+          <div class="sent-actions">
+            <button class="btn btn-ghost" type="button" id="t-resend">Send it again</button>
+            <button class="btn-text" type="button" id="t-restart">Use a different email</button>
+          </div>
+        </div>
         <p class="form-note" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -96,7 +107,7 @@ const contact = {
       <div class="card">
         <h2>What happens next</h2>
         <ol class="next-steps">
-          <li><div><b>Set your password</b><p>Open the link in your email and choose a password.</p></div></li>
+          <li><div><b>Sign in</b><p>With Google you are in at once. With email, open the link we send (check Spam if it is not there) and choose a password.</p></div></li>
           <li><div><b>Bring in your renewals</b><p>Connect your CRM and inbox, or import a spreadsheet.</p></div></li>
           <li><div><b>Start your day in the Action Center</b><p>See which renewals need attention and what each is missing, with drafts ready to approve.</p></div></li>
         </ol>

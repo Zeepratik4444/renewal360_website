@@ -124,3 +124,16 @@ table.cmp.left td, table.cmp.left th { text-align: left; }
 .verdict b { color: var(--ink); }
 
 .prose .mt-2 { margin-top: 0.5rem; }
+
+/* Trial form: Google first, email second, then a "check your inbox" panel */
+.form .fields, .form .sent { display: grid; gap: 18px; }
+.form .fields[hidden], .form .sent[hidden] { display: none; }
+.btn-google-main .g-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; margin-left: -6px; }
+.btn-google-main[aria-disabled="true"] { opacity: 0.55; }
+.check.needed span { color: #b91c1c; }
+.sent { padding: 4px 0; }
+.sent p { color: var(--ink-2); font-size: 0.95rem; }
+.sent .sent-title { color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+.sent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.btn-text { background: none; border: 0; padding: 0; color: var(--ink-2); font: 500 0.92rem/1 var(--sans); text-decoration: underline; cursor: pointer; }
+.btn-text:hover { color: var(--ink); }
