@@ -74,13 +74,13 @@ const contact = {
   title: "Start your free trial",
   seoTitle: "Start a Free Renewal360 Trial or Talk to Us | Renewal360",
   pageType: "ContactPage",
-  description: "Start a free Renewal360 trial with your Google, Outlook or work email account: 25 accounts free, 14 days of the full Scale plan, no credit card. Or talk to a person first.",
+  description: "Start a free Renewal360 trial with your Google, Outlook or work email account: 25 accounts free, 21 days of the full Scale plan, no credit card. Or talk to a person first.",
   body: `<section class="section contact">
   <div class="wrap split contact-grid">
     <div>
       <p class="eyebrow">Free trial</p>
       <h1>Start your Renewal360 trial.</h1>
-      <p class="lede">Free for 25 accounts, with 14 days of the full Scale plan for every new sign-up. No credit card.</p>
+      <p class="lede">Free for 25 accounts, with 21 days of the full Scale plan for every new sign-up. No credit card.</p>
       <form class="form card" id="trial-form" novalidate style="margin-top:32px">
         <h2>Create your workspace</h2>
         <div class="fields">
