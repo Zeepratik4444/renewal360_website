@@ -48,6 +48,22 @@
     return null;
   };
 
+  // Count the page view: the page and the site the visitor came from, nothing
+  // about them. No cookie, and none is sent. Only on the live site.
+  try {
+    var nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    if (/^(www\.)?renewal360\.in$/.test(location.hostname) && !navigator.webdriver && nav !== "reload") {
+      fetch(API + "/api/website/visit", {
+        method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
+        body: JSON.stringify({
+          path: location.pathname.slice(0, 200),
+          from: document.referrer ? new URL(document.referrer).hostname : "",
+          tag: (new URLSearchParams(location.search).get("utm_source") || "").slice(0, 60)
+        })
+      }).catch(function () { /* not counted */ });
+    }
+  } catch (e) { /* not counted */ }
+
   var noteOf = function (form) {
     var note = form.querySelector(".form-note");
     return function (msg, cls) { note.textContent = msg; note.className = "form-note " + (cls || ""); };
