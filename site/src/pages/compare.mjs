@@ -58,7 +58,7 @@ const hub = {
     <div class="card-grid three">${cards.map((c) => `<a class="post-card reveal cmp-card" href="${c.href}"><span class="post-tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></a>`).join("")}</div>
   </div>
 </section>
-${ctaBand("See it on your own renewals.", "Import a spreadsheet and compare for yourself. Free for 25 accounts, with 21 days of the full Scale plan.")}`,
+${ctaBand("See it on your own renewals.", "Import a spreadsheet and compare for yourself. Free for 25 accounts, with 21 days of the Growth plan.")}`,
 };
 
 const alts = [

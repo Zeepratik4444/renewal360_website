@@ -40,7 +40,7 @@ export const faqs = [
   },
   {
     q: "Is there a free trial?",
-    a: "Yes. The Free plan covers 25 accounts with no time limit, and every new sign-up gets 21 days of the full Scale plan. No credit card is needed to start.",
+    a: "Yes. The Free plan covers 25 accounts with no time limit, and every new sign-up gets 21 days of the Growth plan. No credit card is needed to start.",
   },
   {
     q: "How is Renewal360 different from our CRM?",

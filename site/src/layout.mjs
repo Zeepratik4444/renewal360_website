@@ -87,7 +87,7 @@ function footer(path = "/", noindex = false) {
 
 export function ctaBand(
   title = "Your next renewal shouldn't depend on someone remembering to follow up.",
-  text = "Start free with 25 accounts. Every new sign-up also gets 21 days of the full Scale plan, no credit card.",
+  text = "Start free with 25 accounts. Every new sign-up also gets 21 days of the Growth plan, no credit card.",
 ) {
   return `<section class="cta-band">
   <div class="wrap cta-inner reveal">

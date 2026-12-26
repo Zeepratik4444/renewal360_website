@@ -140,7 +140,7 @@ export async function build() {
     `- Nuva: in-app assistant for account questions and draft check-ins`,
     `- Manager view: revenue at risk, renewals by risk, gaps across the book`,
     `- Integrations: ${tools}`,
-    `- Pricing: Free (25 accounts), SMB $199/month (200 accounts), Growth $599/month (1,000 accounts), Scale $999/month (unlimited); 20% off yearly; every new sign-up gets 7 days of Scale. ${site.url}/pricing`,
+    `- Pricing: Free (25 accounts), SMB $199/month (200 accounts), Growth $599/month (1,000 accounts), Scale $999/month (unlimited); 20% off yearly; every new sign-up gets 21 days of Growth. ${site.url}/pricing`,
     ``,
     `## Blog`,
     ...posts.map((x) => `- [${x.title}](${site.url}/blog/${x.slug}): ${seo[x.slug]?.description || x.summary}`),
